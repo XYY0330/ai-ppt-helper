@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI一键PPT助手｜快速生成PPT大纲</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Microsoft Yahei",sans-serif}
+body{background:#f4f7fa;color:#222;padding:20px}
+.container{max-width:800px;margin:0 auto;background:#fff;padding:30px;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,0.08)}
+h1{color:#165DFF;margin-bottom:10px;font-size:24px}
+.desc{color:#666;margin-bottom:25px}
+.form-item{margin-bottom:20px}
+label{display:block;margin-bottom:8px;font-weight:500}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid #ddd;border-radius:8px;font-size:16px}
+button{width:100%;padding:14px;background:#165DFF;color:#fff;border:none;border-radius:8px;font-size:17px;font-weight:bold;cursor:pointer;margin-top:10px}
+button.pay{background:#e63946;margin-top:15px}
+#result{margin-top:30px;padding:20px;background:#f7f9fc;border-radius:10px;display:none}
+.ads{margin-top:40px;padding:15px;background:#eee;border-radius:8px;text-align:center;color:#888;font-size:14px}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>AI一键PPT助手</h1>
+<p class="desc">输入主题，10秒生成完整PPT大纲+配图建议，职场汇报神器</p>
+
+<div class="form-item">
+<label>PPT主题</label>
+<input type="text" id="title" placeholder="例如：2025年度工作总结、项目汇报">
+</div>
+
+<div class="form-item">
+<label>使用场景</label>
+<select id="scene">
+<option>工作汇报</option>
+<option>述职报告</option>
+<option>学术答辩</option>
+<option>产品演讲</option>
+</select>
+</div>
+
+<div class="form-item">
+<label>PPT风格</label>
+<select id="style">
+<option>商务蓝</option>
+<option>极简黑白</option>
+<option>学术正式</option>
+<option>创意活力</option>
+</select>
+</div>
+
+<button onclick="generate()">一键生成PPT大纲</button>
+
+<div id="result">
+<h3>✅ 生成结果（免费预览）</h3>
+<div id="content"></div>
+<button class="pay">付费19.9元 下载可编辑PPT</button>
+</div>
+
+<div class="ads">广告位（后续挂谷歌广告赚钱）</div>
+</div>
+
+<script>
+function generate(){
+  const title=document.getElementById("title").value
+  const scene=document.getElementById("scene").value
+  const style=document.getElementById("style").value
+  if(!title){alert("请输入PPT主题");return}
+
+  const text=`
+【${title}】｜${scene}｜${style}风格
+---
+封面：${title}｜汇报人+日期
+目录：本次汇报4大板块
+1. 工作概述
+2. 核心成果
+3. 问题与不足
+4. 未来计划
+
+配图建议：
+封面：商务办公背景图
+正文：数据图表、团队协作图、简约抽象图
+`
+  document.getElementById("content").innerText=text
+  document.getElementById("result").style.display="block"
+}
+</script>
+</body>
+</html>
